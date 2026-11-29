@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14213D">
+<title>LabourMitra</title>
+<style>
+:root {
+  --navy: #14213D;
+  --navy2: #1F3358;
+  --vest: #FFC400;
+  --vest-soft: #FFF3C4;
+  --bg: #F6F4EE;
+  --ink: #1B1F2A;
+  --ok: #138A45;
+  --red: #C62828;
+  --radius: 22px;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  font-family: system-ui, "Noto Sans Devanagari", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 20px;
+  min-height: 100vh;
+}
+svg { display: block; }
+
+/* ---------- Language screen ---------- */
+#lang {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  padding: 28px 22px;
+  background: radial-gradient(circle at 20% 0%, var(--navy2), var(--navy) 60%);
+  overflow-y: auto;
+}
+.lhero { text-align: center; color: #fff; }
+.badge {
+  width: 92px; height: 92px;
+  margin: 0 auto 14px;
+  border-radius: 28px;
+  background: var(--vest);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 30px rgba(255, 196, 0, .35);
+}
+.lhero h1 { font-size: 38px; letter-spacing: .3px; }
+.lhero p { margin-top: 6px; font-size: 20px; color: #C9D3EA; }
+.lbtns { display: grid; gap: 14px; width: 100%; max-width: 440px; margin: 0 auto; }
+.lbtns button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  color: var(--navy);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0 26px;
+  min-height: 92px;
+  font-size: 34px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .25);
+  transition: transform .1s;
+}
+.lbtns button:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+.lbtns small { font-size: 16px; font-weight: 600; color: #5B6785; }
+
+/* ---------- App header ---------- */
+header {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; }
+.brand .mini {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: var(--vest);
+  display: grid;
+  place-items: center;
+}
+#chip {
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, .35);
+  border-radius: 30px;
+  padding: 9px 16px;
+  font-size: 17px;
+  font-weight: 700;
+  min-height: 44px;
+  cursor: pointer;
+}
+.tape {
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--vest) 0 14px, var(--navy) 14px 28px);
+}
+
+/* ---------- Main ---------- */
+main { max-width: 520px; margin: 0 auto; padding: 18px 16px 40px; text-align: center; }
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #E7E3D6;
+  padding: 6px;
+  border-radius: 26px;
+  margin-bottom: 22px;
+}
+.modes button {
+  border: 0;
+  background: transparent;
+  color: #4A4F5E;
+  border-radius: 20px;
+  min-height: 72px;
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.modes button.on {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(20, 33, 61, .3);
+}
+.modes i { font-style: normal; }
+
+.stage { position: relative; display: grid; place-items: center; padding: 18px 0 8px; }
+#mic {
+  width: 168px; height: 168px;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(160deg, #FFD84D, var(--vest));
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 12px 0 #C99700, 0 18px 30px rgba(20, 33, 61, .3);
+  transition: transform .1s, box-shadow .1s;
+}
+#mic:active { transform: translateY(8px); box-shadow: 0 4px 0 #C99700, 0 8px 16px rgba(20, 33, 61, .3); }
+#mic.on { background: #fff; box-shadow: 0 0 0 8px var(--vest), 0 0 0 0 rgba(255, 196, 0, .8); animation: pulse 1.1s infinite; }
+#mic.on svg { animation: beat .55s infinite alternate; }
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 8px var(--vest), 0 0 0 8px rgba(255, 196, 0, .7); }
+  100% { box-shadow: 0 0 0 8px var(--vest), 0 0 0 46px rgba(255, 196, 0, 0); }
+}
+@keyframes beat { to { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) {
+  #mic.on, #mic.on svg { animation: none; }
+}
+
+#status {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 26px 0 10px;
+  min-height: 70px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 2px 10px rgba(20, 33, 61, .08);
+}
+#status.err { color: var(--red); background: #FDECEC; }
+#hint { font-size: 17px; color: #5B6070; margin-bottom: 4px; }
+#ph {
+  display: none;
+  width: 100%;
+  font-size: 22px;
+  padding: 14px;
+  border: 3px solid var(--navy);
+  border-radius: 16px;
+  margin-bottom: 8px;
+  text-align: center;
+  background: #fff;
+}
+
+/* ---------- Job cards ---------- */
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 18px;
+  margin: 14px 0;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(20, 33, 61, .12);
+  border: 3px solid transparent;
+}
+.card.cur { border-color: var(--navy); }
+.card h3 { font-size: 26px; margin-bottom: 4px; }
+.card p { font-size: 19px; margin: 6px 0; color: #3A4050; }
+.card p.pay {
+  display: inline-block;
+  background: var(--vest-soft);
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 900;
+  padding: 4px 16px;
+  border-radius: 14px;
+}
+.card a {
+  display: block;
+  background: var(--ok);
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  padding: 16px;
+  border-radius: 16px;
+  margin-top: 12px;
+  min-height: 64px;
+  box-shadow: 0 5px 0 #0C5E2E;
+}
+.card a:active { transform: translateY(3px); box-shadow: 0 2px 0 #0C5E2E; }
+
+/* ---------- Tap-to-choose fallback ---------- */
+#menu {
+  display: none;
+  margin-top: 18px;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(20, 33, 61, .08);
+}
+#menu h4 { margin-bottom: 12px; font-size: 19px; color: #4A4F5E; }
+#menu .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 10px; }
+#menu button {
+  background: var(--bg);
+  border: 3px solid #D9D4C4;
+  border-radius: 16px;
+  padding: 14px 4px;
+  font-size: 20px;
+  font-weight: 800;
+  min-height: 80px;
+  cursor: pointer;
+}
+#menu button.on { background: var(--vest); border-color: var(--navy); }
+
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid #2F6BFF; outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<div id="lang">
+  <div class="lhero">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#14213D"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>
+    </div>
+    <h1>LabourMitra</h1>
+    <p>बोलिए · बोला · Speak</p>
+  </div>
+  <div class="lbtns">
+    <button data-l="hi"><span>हिन्दी</span><small>Hindi</small></button>
+    <button data-l="mr"><span>मराठी</span><small>Marathi</small></button>
+    <button data-l="en"><span>English</span><small>English</small></button>
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="mini">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#14213D" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#14213D"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+    </div>
+    LabourMitra
+  </div>
+  <button id="chip"></button>
+</header>
+<div class="tape"></div>
+
+<main>
+  <div class="modes">
+    <button id="bFind" class="on">
+      <span><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></span>
+      <i></i>
+    </button>
+    <button id="bPost">
+      <span><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
+      <i></i>
+    </button>
+  </div>
+
+  <input id="ph" type="tel" inputmode="numeric" maxlength="10" placeholder="📞 9999900000">
+
+  <div class="stage">
+    <button id="mic" aria-label="Microphone">
+      <svg viewBox="0 0 24 24" width="76" height="76" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#14213D"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>
+    </button>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="hint"></div>
+  <div id="cards"></div>
+
+  <div id="menu">
+    <h4 id="mTitle"></h4>
+    <div class="row" id="mSkill"></div>
+    <div class="row" id="mCity"></div>
+  </div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const CODE={en:'en-IN',hi:'hi-IN',mr:'mr-IN'},NAME={en:'English',hi:'हिन्दी',mr:'मराठी'};
+const SK={mason:{e:'🧱',en:'Mason',hi:'राजमिस्त्री',mr:'गवंडी',kw:['mason','masson','mistri','mistry','mestri','मिस्त्री','मिस्री','मेस्त्री','मेसन','मैसन','गवंडी','गवंड']},
+painter:{e:'🎨',en:'Painter',hi:'पेंटर',mr:'रंगारी',kw:['painter','penter','paint','पेंटर','पेन्टर','पेंट','रंगारी','रंग','पेंटिंग']},
+loader:{e:'📦',en:'Loader',hi:'लोडर',mr:'हमाल',kw:['loader','load','hamal','लोडर','लोड','हमाल']},
+helper:{e:'🔧',en:'Helper',hi:'हेल्पर',mr:'मदतनीस',kw:['helper','labour','labor','majdoor','mazdoor','मजदूर','मजूर','हेल्पर','कामगार','मदतनीस']}};
+const CT={pune:{en:'Pune',hi:'पुणे',mr:'पुणे',kw:['pune','poona','पुणे','पूना']},
+delhi:{en:'Delhi',hi:'दिल्ली',mr:'दिल्ली',kw:['delhi','dilli','दिल्ली']},
+lucknow:{en:'Lucknow',hi:'लखनऊ',mr:'लखनौ',kw:['lucknow','luknow','लखनऊ','लखनौ']}};
+const AR={kothrud:['Kothrud','कोथरूड','pune',['kothrud','कोथरूड','कोथरुड']],hadapsar:['Hadapsar','हडपसर','pune',['hadapsar','हडपसर']],
+wakad:['Wakad','वाकड','pune',['wakad','वाकड']],shivajinagar:['Shivajinagar','शिवाजीनगर','pune',['shivajinagar','shivaji nagar','शिवाजीनगर','शिवाजी नगर']],
+rohini:['Rohini','रोहिणी','delhi',['rohini','रोहिणी']],dwarka:['Dwarka','द्वारका','delhi',['dwarka','द्वारका']],
+karolbagh:['Karol Bagh','करोल बाग','delhi',['karol bagh','karolbagh','करोल बाग']],saket:['Saket','साकेत','delhi',['saket','साकेत']],
+gomti:['Gomti Nagar','गोमती नगर','lucknow',['gomti','गोमती']],alambagh:['Alambagh','आलमबाग','lucknow',['alambagh','आलमबाग']],
+indira:['Indira Nagar','इंदिरा नगर','lucknow',['indira','इंदिरा']]};
+const SEED=[['mason','pune','hadapsar',800,5,'Sharma Constructions'],['mason','pune','wakad',750,3,'Patil Builders'],
+['painter','pune','kothrud',700,2,'Deshmukh Painters'],['loader','pune','shivajinagar',600,1,'Mahesh Traders'],
+['helper','pune','hadapsar',550,4,'Joshi Contractors'],['mason','delhi','rohini',900,7,'Gupta Infra'],
+['painter','delhi','dwarka',800,3,'Singh Interiors'],['loader','delhi','karolbagh',650,1,'Verma Transport'],
+['helper','delhi','saket',600,2,'Kumar Builders'],['mason','lucknow','gomti',700,5,'Yadav Constructions'],
+['painter','lucknow','alambagh',650,2,'Mishra Paints'],['loader','lucknow','indira',550,1,'Khan Logistics'],
+['helper','lucknow','alambagh',500,3,'Tiwari Works']].map((a,i)=>({skill:a[0],city:a[1],area:a[2],pay:a[3],days:a[4],name:a[5],phone:'9876500'+String(i+1).padStart(3,'0')}));
+const DT={today:{en:'today',hi:'आज',mr:'आज'},tomorrow:{en:'tomorrow',hi:'कल',mr:'उद्या'},dayafter:{en:'day after tomorrow',hi:'परसों',mr:'परवा'}};
+const DK={today:['today','aaj','आज'],tomorrow:['tomorrow','kal','कल','उद्या','udya'],dayafter:['parso','parson','परसों','परवा']};
+const CMD={call:['call','phone','कॉल','फोन','फ़ोन','कोल'],next:['next','agla','agle','अगला','पुढे','पुढचा','दूसरा','नेक्स्ट'],
+repeat:['repeat','again','phir','dobara','फिर','दोबारा','पुन्हा','परत','रिपीट'],
+yes:['yes','yeah','haan','han','ok','okay','correct','हाँ','हां','होय','ठीक','सही','येस'],no:['no','nahi','nahin','नहीं','नको','नाही','गलत','नो']};
+const NW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,ek:1,do:2,teen:3,char:4,paanch:5,panch:5,chhe:6,saat:7,aath:8,nau:9,das:10,
+'एक':1,'दो':2,'तीन':3,'चार':4,'पांच':5,'पाँच':5,'छह':6,'छः':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'दोन':2,'पाच':5,'सहा':6,'नऊ':9,'दहा':10,'आठ':8};
+const HUN=['hundred','sau','सौ','शे','सो'];
+const T={en:{tap:'Tap the mic and say what work you need',find:'Find work',post:'Post job',listen:'Listening…',sorry:'Sorry, please say that again',
+hint:'After results say: call · next · repeat',none:'No jobs found. Try another city or work.',again:'Okay. Please say the job again.',
+saved:'Saved. Workers can now see this job.',postHelp:'Say: I need 3 painters tomorrow in Kothrud, 700 rupees a day',menu:'Tap to choose',days:'days',
+q:(s,c)=>`Did you say ${s} in ${c}?`,found:n=>`I found ${n} jobs.`,calling:'Calling…',noMic:'Please allow the microphone',
+job:(j)=>`${j.s} in ${j.a}, ${j.c}. ${j.pay} rupees per day. Call ${j.ph}.`,
+rb:(p)=>`${p.count} ${p.s}, ${p.d}, ${p.a}, ${p.c}, ${p.pay} rupees per day. Is this correct? Say yes or no.`},
+hi:{tap:'माइक दबाएं और बताएं कौन सा काम चाहिए',find:'काम खोजें',post:'काम डालें',listen:'सुन रहा हूं…',sorry:'माफ़ कीजिए, कृपया फिर से बोलिए',
+hint:'नतीजे के बाद बोलिए: कॉल · अगला · फिर से',none:'कोई काम नहीं मिला। दूसरा शहर या काम बोलिए।',again:'ठीक है। कृपया काम दोबारा बताइए।',
+saved:'सेव हो गया। अब मजदूर यह काम देख सकते हैं।',postHelp:'बोलिए: मुझे कल कोथरूड में 3 पेंटर चाहिए, 700 रुपये रोज़',menu:'चुनने के लिए दबाएं',days:'दिन',
+q:(s,c)=>`क्या आपने ${c} में ${s} कहा?`,found:n=>`${n} काम मिले।`,calling:'कॉल कर रहा हूं…',noMic:'कृपया माइक की अनुमति दें',
+job:(j)=>`${j.c} के ${j.a} में ${j.s}। ${j.pay} रुपये रोज़। फोन ${j.ph}।`,
+rb:(p)=>`${p.count} ${p.s}, ${p.d}, ${p.a}, ${p.c}, ${p.pay} रुपये रोज़। क्या यह सही है? हाँ या नहीं बोलिए।`},
+mr:{tap:'माइक दाबा आणि कोणते काम हवे ते सांगा',find:'काम शोधा',post:'काम टाका',listen:'ऐकत आहे…',sorry:'माफ करा, कृपया पुन्हा सांगा',
+hint:'निकालानंतर बोला: कॉल · पुढे · परत',none:'काम मिळाले नाही. दुसरे शहर किंवा काम सांगा.',again:'ठीक आहे. कृपया काम पुन्हा सांगा.',
+saved:'सेव्ह झाले. आता कामगार हे काम पाहू शकतात.',postHelp:'बोला: मला उद्या कोथरूडमध्ये 3 रंगारी हवेत, 700 रुपये रोज',menu:'निवडण्यासाठी दाबा',days:'दिवस',
+q:(s,c)=>`तुम्ही ${c} मध्ये ${s} म्हणालात का?`,found:n=>`${n} कामे मिळाली.`,calling:'कॉल करत आहे…',noMic:'कृपया माइकची परवानगी द्या',
+job:(j)=>`${j.c}, ${j.a} येथे ${j.s}. ${j.pay} रुपये रोज. फोन ${j.ph}.`,
+rb:(p)=>`${p.count} ${p.s}, ${p.d}, ${p.a}, ${p.c}, ${p.pay} रुपये रोज. हे बरोबर आहे का? होय किंवा नाही बोला.`}};
+
+let L='en',mode='find',state='idle',fails=0,results=[],cur=0,pending=null,sel={};
+const t=()=>T[L];
+let saved=[];try{saved=JSON.parse(localStorage.getItem('lm_jobs')||'[]')}catch(e){}
+const jobs=()=>SEED.concat(saved);
+const an=k=>L==='en'?AR[k][0]:AR[k][1];
+const norm=s=>s.toLowerCase().replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d));
+const toks=s=>norm(s).replace(/[^\p{L}\p{N}\p{M}]+/gu,' ').trim().split(' ');
+const has=(alts,c)=>alts.some(a=>toks(a).some(w=>CMD[c].includes(w)));
+const findKey=(map,s,f)=>Object.keys(map).find(k=>(f?f(map[k]):map[k].kw).some(w=>s.includes(w)));
+const digits=p=>p.split('').join(' ');
+
+function status(m,err){const s=$('#status');s.textContent=m;s.className=err?'err':''}
+function speak(text){return new Promise(res=>{
+  if(!window.speechSynthesis){res();return}
+  speechSynthesis.cancel();
+  const vs=speechSynthesis.getVoices(),c=CODE[L],base=c.slice(0,2);
+  let v=vs.find(x=>x.lang.replace('_','-')===c)||vs.find(x=>x.lang.startsWith(base));
+  let lang=c;
+  if(!v&&L==='mr'){v=vs.find(x=>x.lang.startsWith('hi'));lang='hi-IN'}
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;if(v)u.voice=v;u.rate=.9;
+  u.onend=u.onerror=()=>res();speechSynthesis.speak(u);})}
+function say(text,err){status(text,err);return speak(text)}
+
+function parseSearch(s){s=norm(s);const skill=findKey(SK,s),city=findKey(CT,s),area=findKey(AR,s,a=>a[3]);
+  const c=city||(area&&AR[area][2]);return(skill||c)?{skill,city:c,area}:null}
+function parsePost(s){const p=parseSearch(s);if(!p||!p.skill)return null;const w=toks(s);let pay=0,count=0;
+  w.forEach((x,i)=>{const n=/^\d+$/.test(x)?+x:NW[x];if(n==null)return;
+    if(HUN.includes(w[i+1]))pay=n*100;else if(n>=100)pay=n;else if(!count&&n<100)count=n});
+  const d=findKey(DK,norm(s),v=>v)||'today';
+  if(!pay||!p.city)return null;return{skill:p.skill,city:p.city,area:p.area||Object.keys(AR).find(k=>AR[k][2]===p.city),pay,count:count||1,date:d}}
+function pick(alts,fn){for(const a of alts){const r=fn(a);if(r)return r}return null}
+
+function render(){const box=$('#cards');box.innerHTML='';results.forEach((j,i)=>{
+  const d=document.createElement('div');d.className='card'+(i===cur?' cur':'');
+  d.innerHTML=`<h3>${SK[j.skill].e} ${SK[j.skill][L]}</h3><p>📍 ${an(j.area)}, ${CT[j.city][L]}</p><p class="pay">₹${j.pay}</p><p>📅 ${j.days} ${t().days} · ${j.name}</p><a href="tel:${j.phone}">📞 ${j.phone}</a>`;
+  box.appendChild(d)})}
+const jobSpeech=j=>t().job({s:SK[j.skill][L],a:an(j.area),c:CT[j.city][L],pay:j.pay,ph:digits(j.phone)});
+
+async function doSearch(skill,city,area){
+  let r=jobs().filter(j=>(!skill||j.skill===skill)&&(!city||j.city===city));
+  r.sort((a,b)=>((b.area===area)-(a.area===area))||b.pay-a.pay);
+  results=r.slice(0,3);cur=0;pending=null;render();
+  if(!results.length){state='idle';await say(t().none,true);return}
+  state='results';fails=0;$('#hint').textContent=t().hint;
+  await say(t().found(results.length)+' '+results.map(jobSpeech).join(' '));
+}
+function savePost(p){
+  const ph=($('#ph').value||'').replace(/\D/g,'')||'9999900000';
+  saved.push({skill:p.skill,city:p.city,area:p.area,pay:p.pay,days:1,name:'You ('+p.count+')',phone:ph});
+  try{localStorage.setItem('lm_jobs',JSON.stringify(saved))}catch(e){}
+  state='idle';pending=null;fails=0;say(t().saved)}
+
+async function handle(alts,conf){
+  if(state==='confirmSearch'){
+    if(has(alts,'yes')){fails=0;return doSearch(pending.skill,pending.city,pending.area)}
+    if(has(alts,'no')){state='idle';pending=null;return say(t().tap)}
+    return fail()}
+  if(state==='confirmPost'){
+    if(has(alts,'yes'))return savePost(pending);
+    if(has(alts,'no')){state='idle';pending=null;return say(t().again)}
+    return fail()}
+  if(mode==='find'&&state==='results'&&results.length){
+    if(has(alts,'call')){const j=results[cur];status(t().calling+' '+j.phone);location.href='tel:'+j.phone;return}
+    if(has(alts,'next')){cur=(cur+1)%results.length;render();return say(jobSpeech(results[cur]))}
+    if(has(alts,'repeat'))return say(results.map(jobSpeech).join(' '))}
+  if(mode==='find'){
+    const p=pick(alts,parseSearch);if(!p)return fail();
+    if(conf!=null&&conf<.6&&p.skill&&p.city){pending=p;state='confirmSearch';await say(t().q(SK[p.skill][L],CT[p.city][L]));return listen()}
+    fails=0;return doSearch(p.skill,p.city,p.area)}
+  const p=pick(alts,parsePost);if(!p)return fail();
+  pending=p;state='confirmPost';
+  await say(t().rb({count:p.count,s:SK[p.skill][L],d:DT[p.date][L],a:an(p.area),c:CT[p.city][L],pay:p.pay}));listen()}
+
+function fail(){fails++;say(t().sorry,true);if(fails>=2&&mode==='find')showMenu()}
+function listen(){
+  if(!SR){if(mode==='find')showMenu();return status(t().sorry,true)}
+  speechSynthesis.cancel();
+  const r=new SR();r.lang=CODE[L];r.maxAlternatives=3;r.interimResults=false;let got=false;
+  r.onstart=()=>{$('#mic').classList.add('on');status(t().listen)};
+  r.onresult=e=>{got=true;const res=e.results[0];handle(Array.from(res).map(a=>a.transcript),res[0].confidence)};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){got=true;status(t().noMic,true);showMenu()}else if(!got){got=true;fail()}};
+  r.onend=()=>{$('#mic').classList.remove('on');if(!got){got=true;fail()}};
+  try{r.start()}catch(e){}}
+
+function showMenu(){if(mode!=='find')return;$('#menu').style.display='block'}
+function buildMenu(){
+  $('#mTitle').textContent=t().menu;
+  const a=$('#mSkill'),b=$('#mCity');a.innerHTML=b.innerHTML='';
+  Object.keys(SK).forEach(k=>{const x=document.createElement('button');x.textContent=SK[k].e+' '+SK[k][L];x.className=sel.skill===k?'on':'';
+    x.onclick=()=>{sel.skill=sel.skill===k?null:k;buildMenu();run()};a.appendChild(x)});
+  Object.keys(CT).forEach(k=>{const x=document.createElement('button');x.textContent='📍 '+CT[k][L];x.className=sel.city===k?'on':'';
+    x.onclick=()=>{sel.city=sel.city===k?null:k;buildMenu();run()};b.appendChild(x)})}
+function run(){if(sel.skill||sel.city)doSearch(sel.skill,sel.city)}
+
+function setMode(m){mode=m;state='idle';pending=null;fails=0;results=[];$('#cards').innerHTML='';$('#hint').textContent='';
+  $('#bFind').className=m==='find'?'on':'';$('#bPost').className=m==='post'?'on':'';
+  $('#ph').style.display=m==='post'?'block':'none';if(m==='post')$('#menu').style.display='none';
+  status(m==='find'?t().tap:t().postHelp)}
+function applyUI(){document.documentElement.lang=L;$('#chip').textContent='🌐 '+NAME[L];
+  $('#bFind i').textContent=t().find;$('#bPost i').textContent=t().post;buildMenu();setMode(mode)}
+
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;$('#lang').style.display='none';applyUI();speak(mode==='find'?t().tap:t().postHelp)});
+$('#chip').onclick=()=>{speechSynthesis.cancel();$('#lang').style.display='flex'};
+$('#bFind').onclick=()=>{setMode('find');speak(t().tap)};
+$('#bPost').onclick=()=>{setMode('post');speak(t().postHelp)};
+$('#mic').onclick=()=>listen();
+if(window.speechSynthesis)speechSynthesis.getVoices();
+</script></body></html>
